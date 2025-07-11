@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_2/ai.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'home_page.dart';
-import 'settings_page.dart';
-import 'empty_page.dart';
 import 'theme.dart';
 import 'auth/repository/auth_repository.dart';
 import 'auth/bloc/auth_bloc.dart';
 import 'auth/bloc/auth_event.dart';
 import 'auth/bloc/auth_state.dart';
 import 'auth/screens/auth_page.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'settings_page.dart' as settings;
@@ -62,7 +58,7 @@ class _MyAppState extends State<MyApp> {
       create: (context) =>
           AuthBloc(authRepository: _authRepository)..add(AuthCheckRequested()),
       child: MaterialApp(
-        title: 'YKS Destek Uygulaması',
+        title: 'Examify',
         darkTheme: darkTheme,
         theme: isDarkMode ? darkTheme : lightTheme,
         home: BlocListener<AuthBloc, AuthenticationState>(
@@ -179,7 +175,7 @@ class _BottomNavScreenState extends State<BottomNavScreen> {
             ),
             SizedBox(width: 12),
             Text(
-              widget.languageCode == 'tr' ? 'YKS Destek Uygulaması' : 'YKS Support App',
+              'Examify',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 20,

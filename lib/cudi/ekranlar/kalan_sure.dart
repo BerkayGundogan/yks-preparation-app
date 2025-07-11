@@ -10,7 +10,7 @@ class _KalanSureState extends State<kalanSure> {
   late Timer _timer;
   late Duration _duration;
 
-  final DateTime hedefTarih = DateTime(2025, 6, 21, 10, 0, 0);
+  final DateTime hedefTarih = DateTime(2026, 6, 21, 10, 0, 0);
 
   @override
   void initState() {

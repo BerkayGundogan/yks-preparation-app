@@ -8,10 +8,10 @@ class DenemeEkleSayfasi extends StatefulWidget {
   const DenemeEkleSayfasi({super.key});
 
   @override
-  State<DenemeEkleSayfasi> createState() => _DenemeEkleSayfasiState();
+  State<DenemeEkleSayfasi> createState() => DenemeEkleSayfasiState();
 }
 
-class _DenemeEkleSayfasiState extends State<DenemeEkleSayfasi> {
+class DenemeEkleSayfasiState extends State<DenemeEkleSayfasi> {
   final _adController = TextEditingController();
   final Map<String, TextEditingController> dogruMap = {};
   final Map<String, TextEditingController> yanlisMap = {};
@@ -50,15 +50,20 @@ class _DenemeEkleSayfasiState extends State<DenemeEkleSayfasi> {
     }
   }
 
-  void _kaydet() async {
+void _kaydet() async {
+  try {
     final userId = FirebaseAuth.instance.currentUser?.uid;
-    final dersler = getDersler();
+    if (userId == null || _sinavTuru == null) return;
 
-    Map<String, double?> netler = {};
+    final dersler = getDersler();
+    Map<String, DogruYanlisNet> dersNetleri = {};
+
     for (var ders in dersler) {
-      final d = int.tryParse(dogruMap[ders]?.text ?? '0') ?? 0;
-      final y = int.tryParse(yanlisMap[ders]?.text ?? '0') ?? 0;
-      netler[ders.toLowerCase()] = d - (y / 4.0);
+      final d = int.tryParse(dogruMap[ders]?.text ?? '') ?? 0;
+      final y = int.tryParse(yanlisMap[ders]?.text ?? '') ?? 0;
+      final b = int.tryParse(bosMap[ders]?.text ?? '') ?? 0;
+      final adet = d + y + b;
+      dersNetleri[ders.toLowerCase()] = DogruYanlisNet(d, y, b, adet);
     }
 
     final deneme = Deneme(
@@ -67,22 +72,28 @@ class _DenemeEkleSayfasiState extends State<DenemeEkleSayfasi> {
       sinavTuru: _sinavTuru!,
       alan: _alan,
       tarih: DateFormat('yyyy-MM-dd').format(_seciliTarih),
-      turkce: netler['türkçe'],
-      sosyal: netler['sosyal'],
-      matematik: netler['matematik'],
-      fen: netler['fen'],
-      edebiyat: netler['edebiyat'],
-      sosyal1: netler['sosyal1'],
-      sosyal2: netler['sosyal2'],
-      fizik: netler['fizik'],
-      kimya: netler['kimya'],
-      biyoloji: netler['biyoloji'],
+      turkce: dersNetleri['türkçe'],
+      sosyal: dersNetleri['sosyal'],
+      matematik: dersNetleri['matematik'],
+      fen: dersNetleri['fen'],
+      edebiyat: dersNetleri['edebiyat'],
+      sosyal1: dersNetleri['sosyal1'],
+      sosyal2: dersNetleri['sosyal2'],
+      fizik: dersNetleri['fizik'],
+      kimya: dersNetleri['kimya'],
+      biyoloji: dersNetleri['biyoloji'],
     );
 
     await RemoteDB.insertDeneme(deneme);
 
-    if (context.mounted) Navigator.pop(context);
+    if (mounted) Navigator.pop(context);
+  } catch (e) {
+    print("Kayıt hatası: $e");
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Kayıt yapılamadı: $e")),
+    );
   }
+}
 
   void _tumKayitlariSil() async {
     await RemoteDB.deleteAllForCurrentUser();

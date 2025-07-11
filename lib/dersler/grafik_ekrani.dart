@@ -43,7 +43,9 @@ class GrafikEkrani extends StatelessWidget {
                   'kimya': d.kimya,
                   'biyoloji': d.biyoloji,
                 }[key];
-                return sum + (value ?? 0);
+                return sum + (value?.net() ?? 0.0);
+
+
               });
               return FlSpot((index + 1).toDouble(), total);
             }).toList();

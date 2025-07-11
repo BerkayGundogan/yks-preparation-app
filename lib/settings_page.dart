@@ -55,7 +55,7 @@ class SettingsPage extends StatelessWidget {
             color: cardColor,
             borderRadius: BorderRadius.circular(16),
             elevation: 2,
-            child: ListTile(
+            /*child: ListTile(
               leading: Icon(Icons.language, color: iconColor),
               title: Text(
                 languageCode == 'tr' ? 'Dil Seçimi' : 'Language',
@@ -72,7 +72,7 @@ class SettingsPage extends StatelessWidget {
                   DropdownMenuItem(value: 'en', child: Text('English')),
                 ],
               ),
-            ),
+            ),*/
           ),
           const SizedBox(height: 16),
           Material(
@@ -91,9 +91,49 @@ class SettingsPage extends StatelessWidget {
                 activeColor: activeColor,
               ),
             ),
+            
+          ),
+                         // SizedBox(height: ekranYukseklik-ekranYukseklik/1.4,),
+        
+
+        ],
+      ),
+    
+  bottomNavigationBar: Card(
+    margin: EdgeInsets.all(10),
+    child: Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        mainAxisSize: MainAxisSize.min, // Önemli!
+        children: [
+          Text("Developed by:", style: TextStyle(fontWeight: FontWeight.bold)),
+          SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: const [
+                  Text("Artiom GUJA"),
+                  Text("Berkay GÜNDOĞAN"),
+                  Text("Cudi KURT"),
+                ],
+              ),
+              SizedBox(width: 40),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: const [
+                  Text("İbrahim Resul GÖKSEL"),
+                  Text("Safa BERBEROĞLU"),
+                  Text("Yağız Eren ŞAHİN"),
+                ],
+              ),
+            ],
           ),
         ],
       ),
-    );
+    ),
+  ),
+);  
   }
 }

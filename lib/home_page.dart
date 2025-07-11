@@ -31,13 +31,13 @@ class HomePage extends StatelessWidget {
       {'title': localizedLabels.denemeler, 
       'icon': Icons.assignment,
       'sayfa': ErenAnaSayfa(), },
-      {
+      /*{
         'title': localizedLabels.notDefteri,
         'icon': Icons.sticky_note_2,
         'sayfa': girisEkrani()
-      },
-      {'title': localizedLabels.oyunlar,
-        'icon': Icons.sports_esports,
+      },*/
+      {'title': 'Pomodoro vs (In Development)',
+        'icon': Icons.hourglass_bottom,
         'sayfa':Oyunlaranasayfa()},
       {
         'title': localizedLabels.birikenSorular,
@@ -56,7 +56,7 @@ class HomePage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(localizedLabels.appTitle),
+        title: Text("Anasayfa"),
         actions: [
           IconButton(
             icon: Icon(Icons.logout),
