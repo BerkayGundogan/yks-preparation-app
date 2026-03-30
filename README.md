@@ -1,16 +1,24 @@
-# flutter_application_2
+# YKS Preparation App
 
-A new Flutter project.
+A Flutter-based mobile application designed to support exam preparation with productivity and task management features.
 
-## Getting Started
+## Features
+- Pomodoro timer with customizable work and break durations
+- To-do list for task tracking
+- Mini games for reaction and math practice
+- Local data persistence with SQLite
 
-This project is a starting point for a Flutter application.
+## My Contribution
+This project was developed as a team project. My contributions included:
+- Developing core UI components
+- Implementing Pomodoro timer logic
+- Building task management features
+- Integrating local storage and improving user interaction
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies
+- Flutter
+- Dart
+- SQLite
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Notes
+This repository is shared for portfolio purposes to showcase my contribution to the project.
